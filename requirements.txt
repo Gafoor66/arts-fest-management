@@ -1,0 +1,23 @@
+# Core Django framework
+Django==4.2.7
+
+# Database adapter for PostgreSQL (production)
+psycopg2-binary==2.9.9
+
+# Environment variable management
+python-decouple==3.8
+
+# Static file serving for production
+whitenoise==6.6.0
+
+# WSGI server for production
+gunicorn==21.2.0
+
+# Property-based testing (optional for production)
+hypothesis==6.92.1
+
+# Code coverage (optional for production)
+coverage==7.3.2
+
+# Testing utilities (optional for production)
+factory-boy==3.3.0

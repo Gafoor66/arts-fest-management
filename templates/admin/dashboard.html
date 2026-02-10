@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Kalolsavam{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="bi bi-speedometer2"></i> Admin Dashboard
+        </h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Students</h5>
+                <h2 class="text-primary">{{ total_students }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card success">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Teams</h5>
+                <h2 class="text-success">{{ total_teams }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card warning">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Events</h5>
+                <h2 class="text-warning">{{ total_events }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card info">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Results</h5>
+                <h2 class="text-info">{{ total_results }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-calendar-event"></i> Manage Events
+                </h5>
+                <p class="card-text">Create and manage Kalolsavam events and items</p>
+                <a href="{% url 'event_list' %}" class="btn btn-primary mb-2">
+                    View Events <i class="bi bi-arrow-right"></i>
+                </a>
+                <br>
+                <a href="{% url 'items_list' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-list-ul"></i> Items & Calling Lists
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-people"></i> Manage Students
+                </h5>
+                <p class="card-text">Add, edit, and manage student records</p>
+                <a href="{% url 'student_list' %}" class="btn btn-success mb-2">
+                    View Students <i class="bi bi-arrow-right"></i>
+                </a>
+                <br>
+                <a href="{% url 'student_participation' %}" class="btn btn-outline-success">
+                    <i class="bi bi-list-check"></i> Participation List
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-gear-fill"></i> Site Settings
+                </h5>
+                <p class="card-text">Customize home page heading and tagline</p>
+                <a href="/django-admin/kalolsavam/sitesettings/1/change/" class="btn btn-warning" target="_blank">
+                    Edit Settings <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-bar-chart"></i> View Leaderboard
+                </h5>
+                <p class="card-text">Check current rankings and standings</p>
+                <a href="{% url 'leaderboard_view' %}" class="btn btn-info">
+                    View Leaderboard <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-database"></i> Database Viewer
+                </h5>
+                <p class="card-text">View all database tables and records</p>
+                <a href="{% url 'view_database' %}" class="btn btn-secondary">
+                    View Database <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-gear"></i> Django Admin Panel
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>For advanced management, use the Django admin panel:</p>
+                <a href="/django-admin/" class="btn btn-dark" target="_blank">
+                    <i class="bi bi-box-arrow-up-right"></i> Open Django Admin
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

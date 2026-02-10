@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block title %}Calling List - {{ item.name }} - Cultural Fest{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        
+        @page {
+            size: A4;
+            margin: 15mm 10mm;
+        }
+        
+        body {
+            background: white;
+            font-family: Arial, sans-serif;
+            font-size: 10pt;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .card-body {
+            padding: 0;
+        }
+        
+        .print-header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+        
+        .print-title {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .print-subtitle {
+            font-size: 12pt;
+            margin-bottom: 3px;
+        }
+        
+        .event-details {
+            font-size: 9pt;
+            margin-bottom: 10px;
+        }
+        
+        .event-details h3, .event-details h4 {
+            font-size: 11pt;
+            margin: 3px 0;
+        }
+        
+        .event-details p {
+            margin: 2px 0;
+            font-size: 9pt;
+        }
+        
+        .table {
+            font-size: 9pt;
+            margin-bottom: 10px;
+        }
+        
+        .table th, .table td {
+            border: 1px solid #000 !important;
+            padding: 4px 6px !important;
+            line-height: 1.2;
+        }
+        
+        .table th {
+            background-color: #e0e0e0 !important;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .badge {
+            border: 1px solid #000;
+            padding: 2px 6px;
+            font-size: 8pt;
+            background-color: #f0f0f0 !important;
+            color: #000 !important;
+        }
+        
+        .signature-section {
+            margin-top: 15px;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        
+        .signature-section p {
+            margin: 2px 0;
+        }
+        
+        .signature-line {
+            border-bottom: 1px solid #000;
+            height: 30px;
+            margin-bottom: 3px;
+        }
+    }
+    
+    .calling-list-table {
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="no-print">
+    <div class="row mb-3">
+        <div class="col-12">
+            <button onclick="window.print()" class="btn btn-primary">
+                <i class="bi bi-printer"></i> Print Calling List
+            </button>
+            <a href="{% url 'items_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Items
+            </a>
+            <a href="{% url 'item_participants_view' item.id %}" class="btn btn-info">
+                <i class="bi bi-people"></i> Manage Participants
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="print-header">
+    <div class="print-title">ARTS FEST MANAGEMENT SYSTEM</div>
+    <div class="print-subtitle">CALLING LIST - PARTICIPANTS</div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="event-details">
+            <div class="row">
+                <div class="col-md-7">
+                    <h3>{{ item.event.name }}</h3>
+                    <h4>{{ item.name }}</h4>
+                </div>
+                <div class="col-md-5 text-end">
+                    <p><strong>Date:</strong> {{ item.event.date|date:"d/m/Y" }}</p>
+                    <p><strong>Venue:</strong> {{ item.event.place }}</p>
+                    <p><strong>Participants:</strong> {{ participants.count }}</p>
+                </div>
+            </div>
+        </div>
+
+        {% if participants %}
+        <div class="calling-list-table">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">No.</th>
+                            <th style="width: 200px;">Participant Name</th>
+                            <th style="width: 100px;">Team</th>
+                            <th style="width: 80px;">Code Letter</th>
+                            <th style="width: 150px;">Signature</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for participant in participants %}
+                        <tr>
+                            <td class="text-center">{{ forloop.counter }}</td>
+                            <td>{{ participant.student.name }}</td>
+                            <td class="text-center">
+                                {% if participant.student.team %}
+                                    <span class="badge">{{ participant.student.team.name }}</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="signature-section">
+            <div class="row">
+                <div class="col-4">
+                    <div class="signature-line"></div>
+                    <p class="text-center"><strong>Event Coordinator</strong></p>
+                </div>
+                <div class="col-4">
+                    <div class="signature-line"></div>
+                    <p class="text-center"><strong>Judge</strong></p>
+                </div>
+                <div class="col-4">
+                    <div class="signature-line"></div>
+                    <p class="text-center"><strong>Organizer</strong></p>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i>
+            No participants registered for this item yet.
+            <a href="{% url 'item_participants_add' item.id %}" class="alert-link">Add participants</a> to generate the calling list.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="no-print mt-3">
+    <div class="card bg-light">
+        <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-info-circle"></i> Print Instructions</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="mb-0">
+                        <li>Optimized for A4 paper size</li>
+                        <li>Portrait orientation recommended</li>
+                        <li>Fits on single page for up to 30 participants</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="mb-0">
+                        <li>Use for participant roll call</li>
+                        <li>Mark code letter during event</li>
+                        <li>Collect signatures for confirmation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

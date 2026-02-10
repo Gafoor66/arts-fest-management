@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}User Dashboard - Kalolsavam{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="bi bi-house"></i> Welcome, {{ user.username }}!
+        </h1>
+    </div>
+</div>
+
+{% if student %}
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Your Total Points</h5>
+                <h2 class="text-primary">{{ student.total_points }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card success">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Team</h5>
+                <h2 class="text-success">{{ student.team.name|default:"No Team" }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card info">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Team Points</h5>
+                <h2 class="text-info">{{ student.team.total_points|default:"0" }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-list-check"></i> My Results
+                </h5>
+                <p class="card-text">View your performance in all competitions</p>
+                <a href="{% url 'user_results' %}" class="btn btn-primary">
+                    View Results <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-people-fill"></i> My Team
+                </h5>
+                <p class="card-text">View your team members and team performance</p>
+                <a href="{% url 'user_team_view' %}" class="btn btn-success">
+                    View Team <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle"></i>
+    No student record found for your account. Please contact the administrator.
+</div>
+{% endif %}
+{% endblock %}

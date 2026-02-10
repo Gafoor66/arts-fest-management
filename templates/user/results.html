@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}My Results - Kalolsavam{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="bi bi-list-check"></i> My Results
+        </h1>
+    </div>
+</div>
+
+{% if results %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Item</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                        <th>Points</th>
+                        <th>Rank</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.item.event.name }}</td>
+                        <td>{{ result.item.name }}</td>
+                        <td><span class="badge bg-info">{{ result.marks }}/100</span></td>
+                        <td><span class="badge bg-warning">{{ result.grade }}</span></td>
+                        <td><span class="badge bg-primary">{{ result.points }}</span></td>
+                        <td>
+                            {% if result.rank %}
+                                <span class="badge bg-success">{{ result.rank }}</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ result.remarks|default:"-" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{% url 'user_dashboard' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i>
+    You don't have any results yet. Check back after competitions!
+</div>
+<div class="mt-3">
+    <a href="{% url 'user_dashboard' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block title %}Item Participation List - Admin - Kalolsavam{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="bi bi-list-check"></i> Item Participation List
+        </h1>
+        <p class="text-muted">View all items and their participants. Click on any item to see detailed participant list.</p>
+    </div>
+</div>
+
+<!-- Event Filter (Optional) -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-funnel"></i> Filter by Event</h5>
+                <div class="btn-group flex-wrap" role="group">
+                    <button type="button" class="btn btn-outline-primary active" onclick="filterItems('all')">
+                        All Items
+                    </button>
+                    {% for event in events %}
+                    <button type="button" class="btn btn-outline-primary" onclick="filterItems('{{ event.id }}')">
+                        {{ event.name }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Items List -->
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-grid-3x3"></i> Items List
+            <span class="badge bg-light text-dark ms-2">{{ items.count }} items</span>
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover" id="itemsTable">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 50px;">Sl. No.</th>
+                        <th>Event</th>
+                        <th>Item Name</th>
+                        <th>Description</th>
+                        <th>Max Points</th>
+                        <th>Participants</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr data-event-id="{{ item.event.id }}">
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td>
+                            <span class="badge bg-info">{{ item.event.name }}</span>
+                            <br>
+                            <small class="text-muted">{{ item.event.date|date:"M d, Y" }}</small>
+                        </td>
+                        <td><strong>{{ item.name }}</strong></td>
+                        <td>
+                            {% if item.description %}
+                                <small class="text-muted">{{ item.description|truncatewords:10 }}</small>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge bg-secondary">{{ item.max_points }}</span></td>
+                        <td>
+                            {% if item.participant_count > 0 %}
+                                <span class="badge bg-success">{{ item.participant_count }} participants</span>
+                            {% else %}
+                                <span class="badge bg-warning">No participants</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'item_participants_view' item.id %}" class="btn btn-sm btn-primary" title="View Participants">
+                                    <i class="bi bi-people"></i> View Participants
+                                </a>
+                                <a href="{% url 'item_calling_list' item.id %}" class="btn btn-sm btn-secondary" title="Calling List">
+                                    <i class="bi bi-list-check"></i> Calling List
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No items found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Card -->
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3 class="text-primary">{{ items.count }}</h3>
+                <p class="text-muted mb-0">Total Items</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3 class="text-success">{{ events.count }}</h3>
+                <p class="text-muted mb-0">Total Events</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3 class="text-info">
+                    {% widthratio items 1 1 as total_participants %}
+                    {{ items|length }}
+                </h3>
+                <p class="text-muted mb-0">Items with Participants</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+    <a href="{% url 'items_list' %}" class="btn btn-info">
+        <i class="bi bi-list-ul"></i> Manage Items
+    </a>
+</div>
+
+<script>
+function filterItems(eventId) {
+    const rows = document.querySelectorAll('#itemsTable tbody tr');
+    const buttons = document.querySelectorAll('.btn-group button');
+    
+    // Update button states
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Filter rows
+    rows.forEach(row => {
+        if (eventId === 'all') {
+            row.style.display = '';
+        } else {
+            const rowEventId = row.getAttribute('data-event-id');
+            row.style.display = rowEventId === eventId ? '' : 'none';
+        }
+    });
+}
+</script>
+{% endblock %}
